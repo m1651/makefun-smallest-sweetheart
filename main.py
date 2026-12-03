@@ -26,4 +26,7 @@ if len(e)>10:
  e=t
 s=f"{d['name']}, {M[d['mood']]}! "+('thinking of '+' and '.join(r)+', always here for you.' if r else 'thinking of you, always here for you.')
 if len(s)>400:s=f"{d['name']}, {M[d['mood']]}! thinking of "+' '.join(r)+'.'
+if len(s)>400:s=f"{d['name']}, {M[d['mood']]}! "+' '.join(r)+'.'
+c=[h[11:] for h in d['history'] if h[:11]=='companion: ']
+if c and ' '.join(w(s)).lower()==' '.join(w(c[-1])).lower():s=s+' again' if len(s)<395 else s.replace('thinking of ','',1)
 o.write(json.dumps({'reply':s,'remember':e},ensure_ascii=False)+'\n')
